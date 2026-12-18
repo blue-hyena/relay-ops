@@ -27,7 +27,7 @@ export const round = (n) => Number(n.toFixed(1));
 export function brief(row) {
   const [company, contact, time, value, pain, goal] = row;
   const evidence = {
-    CRM: company + " · " + contact + " · " + time + " CT · " + money(value),
+    CRM: company + " · " + contact + " · " + time + " PHT · " + money(value),
     Note: pain,
     Email: goal,
   };

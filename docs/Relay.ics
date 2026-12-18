@@ -1,0 +1,158 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Relay//Demo//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:RLY202612211@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20261221T013000Z
+DTEND:20261221T020000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Nova Labs · Proposal turnaround with Nina Patel
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202612211\n\nNova Labs · Nin
+ a Patel · $18\,000\nCurrent challenge — Founder reviews every proposa
+ l\nGoal — Cut proposal turnaround to two days\n\nDiscovery questions\n
+ Who else can approve a proposal?\nHow much team time does this take each
+  week?\nHow will you measure progress toward that goal?\n\nOpen this bri
+ ef\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY202612211
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202612233@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20261223T053000Z
+DTEND:20261223T060000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Clear Studio | Client onboarding discovery
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202612233\n\nClear Studio · 
+ Quinn Jones · $13\,400\nCurrent challenge — Clients wait a week for k
+ ickoff\nGoal — Book a coach within two days\n\nDiscovery questions\nWh
+ at happens between payment and the welcome call?\nHow much team time doe
+ s this take each week?\nHow will you measure progress toward that goal?\
+ n\nOpen this brief\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY202
+ 612233
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202612284@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20261228T070000Z
+DTEND:20261228T073000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:River Group | Sales handoff with Eli Bell
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202612284\n\nRiver Group · E
+ li Bell · $18\,300\nCurrent challenge — Managers rewrite handoff note
+ s\nGoal — Standardize the sales handoff\n\nDiscovery questions\nWhich 
+ promises get lost between teams?\nHow much team time does this take each
+  week?\nHow will you measure progress toward that goal?\n\nOpen this bri
+ ef\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY202612284
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202612302@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20261230T030000Z
+DTEND:20261230T033000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Urban Media · Weekly reporting review
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202612302\n\nUrban Media · L
+ eo Shah · $25\,700\nCurrent challenge — Coaches chase weekly reports\
+ nGoal — Shorten reporting to one hour\n\nDiscovery questions\nWhich fi
+ gures are routinely missing?\nHow much team time does this take each wee
+ k?\nHow will you measure progress toward that goal?\n\nOpen this brief\n
+ https://relay-ops-blue-hyena.vercel.app/?call=RLY202612302
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701042@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270104T030000Z
+DTEND:20270104T033000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Stone Media | Renewal planning with Vera Park
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701042\n\nStone Media · V
+ era Park · $26\,100\nCurrent challenge — Renewal risks surface too la
+ te\nGoal — Spot stalled accounts before review\n\nDiscovery questions\
+ nWhat is the first sign a client needs help?\nHow much team time does th
+ is take each week?\nHow will you measure progress toward that goal?\n\nO
+ pen this brief\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY2027010
+ 42
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701063@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270106T053000Z
+DTEND:20270106T060000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:West Studio · First-week onboarding with Maya Patel
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701063\n\nWest Studio · M
+ aya Patel · $15\,000\nCurrent challenge — Clients wait a week for kic
+ koff\nGoal — Book a coach within two days\n\nDiscovery questions\nWhat
+  happens between payment and the welcome call?\nHow much team time does 
+ this take each week?\nHow will you measure progress toward that goal?\n\
+ nOpen this brief\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY20270
+ 1063
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701081@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270108T013000Z
+DTEND:20270108T020000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Haven Labs | Lead response times with Kai Hill
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701081\n\nHaven Labs · Ka
+ i Hill · $20\,400\nCurrent challenge — New prospects wait three days\
+ nGoal — Respond within one working day\n\nDiscovery questions\nWhere d
+ o new inquiries wait longest?\nHow much team time does this take each we
+ ek?\nHow will you measure progress toward that goal?\n\nOpen this brief\
+ nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY202701081
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701114@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270111T070000Z
+DTEND:20270111T073000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Fair Group · Order entry walkthrough
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701114\n\nFair Group · El
+ i Lee · $20\,100\nCurrent challenge — Teams re-enter every order\nGoa
+ l — Remove duplicate work\n\nDiscovery questions\nWhich system should 
+ own each order?\nHow much team time does this take each week?\nHow will 
+ you measure progress toward that goal?\n\nOpen this brief\nhttps://relay
+ -ops-blue-hyena.vercel.app/?call=RLY202701114
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701132@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270113T030000Z
+DTEND:20270113T033000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Sun Media | Request intake with Leo Jones
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701132\n\nSun Media · Leo
+  Jones · $27\,500\nCurrent challenge — Requests arrive in six channel
+ s\nGoal — Give every request one owner\n\nDiscovery questions\nWho ass
+ igns priority today?\nHow much team time does this take each week?\nHow 
+ will you measure progress toward that goal?\n\nOpen this brief\nhttps://
+ relay-ops-blue-hyena.vercel.app/?call=RLY202701132
+END:VEVENT
+BEGIN:VEVENT
+UID:RLY202701153@relay-ops-blue-hyena.vercel.app
+DTSTAMP:20261218T180000Z
+DTSTART:20270115T053000Z
+DTEND:20270115T060000Z
+TRANSP:TRANSPARENT
+CLASS:PRIVATE
+SUMMARY:Willow Studio · Billing review with Ken Bell
+DESCRIPTION:RELAY • SYNTHETIC DEMO • RLY202701153\n\nWillow Studio ·
+  Ken Bell · $16\,400\nCurrent challenge — Invoices need manual checks
+ \nGoal — Catch discrepancies before billing\n\nDiscovery questions\nWh
+ ich exceptions need a finance review?\nHow much team time does this take
+  each week?\nHow will you measure progress toward that goal?\n\nOpen thi
+ s brief\nhttps://relay-ops-blue-hyena.vercel.app/?call=RLY202701153
+END:VEVENT
+END:VCALENDAR

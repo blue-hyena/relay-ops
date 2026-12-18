@@ -29,6 +29,8 @@ import {
   IconListCheck,
   IconPrinter,
 } from "@tabler/icons-react";
+import { useSchedule } from "./feed";
+import { liveCalls, displayDate, status } from "./calendar.mjs";
 import { round, money, signal, band, hours, brief } from "./logic.mjs";
 import { titles } from "./guides.mjs";
 import Guide from "./guide";
@@ -236,6 +238,8 @@ export default function Workspace({ data, online }) {
     }
   }
   function go(p, i = 0) {
+    if (p === 1) selectCall(calls[i].id);
+    simulateGap(false);
     P(p);
     I(i);
     E("");
@@ -245,15 +249,34 @@ export default function Workspace({ data, online }) {
     F("All");
     window.scrollTo(0, 0);
   }
-  const { revenue, sales, clients } = data,
-    ideas = [...data.ideas, ...(state.added || [])].sort(
-      (a, b) => hours(b) - hours(a),
-    );
+  const { revenue, clients } = data;
+  const { changes, label, now } = useSchedule();
+  const calls = liveCalls(data.sales, changes);
+  const [focus, selectCall] = useState(""),
+    [simulate, simulateGap] = useState(false);
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("call");
+    if (id && calls.some((x) => x.id === id)) {
+      selectCall(id);
+      P(1);
+    }
+  }, []);
+  const current = calls.find((x) => x.id === focus) || calls[0];
+  const sales = calls.map((x) => x.row),
+    when = (r) => calls[sales.indexOf(r)],
+    key = (x) => "brief:" + x.id + ":" + x.start;
+  const included = calls.filter((x) => !x.cancelled);
+  const ideas = [...data.ideas, ...(state.added || [])].sort(
+    (a, b) => hours(b) - hours(a),
+  );
   let active = clients.filter((c) => signal(c) !== "On track" && !state[c[0]]),
-    pipeline = sales.reduce((s, r) => s + r[3], 0),
+    pipeline = included.reduce((s, x) => s + x.row[3], 0),
     potential = ideas.reduce((s, r) => s + Math.max(0, hours(r)), 0);
   let ready = (r) =>
-    state[r[0]] || (brief(r).valid ? "Needs review" : "Missing evidence");
+    when(r).cancelled
+      ? "Canceled"
+      : state[key(when(r))] ||
+        (brief(r).valid ? "Needs review" : "Missing evidence");
   function exportData() {
     const rows = [
       ["Metric", "Value"],
@@ -277,7 +300,7 @@ export default function Workspace({ data, online }) {
     return (
       <section className="panel calls">
         <div className="spread">
-          <h2>Today’s discovery calls</h2>
+          <h2>Discovery schedule</h2>
           <button className="link" onClick={() => go(1)}>
             View all calls <IconArrowRight />
           </button>
@@ -289,7 +312,7 @@ export default function Workspace({ data, online }) {
                 {[
                   "Company",
                   "Contact",
-                  "Time (CT)",
+                  "Date & time (PHT)",
                   "Deal value",
                   "Brief status",
                   "",
@@ -299,7 +322,7 @@ export default function Workspace({ data, online }) {
               </tr>
             </thead>
             <tbody>
-              {sales.map((r, i) => (
+              {sales.slice(0, 4).map((r, i) => (
                 <tr key={r[0]} onClick={() => go(1, i)}>
                   <td>
                     <button className="company">
@@ -308,7 +331,9 @@ export default function Workspace({ data, online }) {
                     </button>
                   </td>
                   <td>{r[1]}</td>
-                  <td>{r[2]}</td>
+                  <td>
+                    {displayDate(when(r))} · {r[2]}
+                  </td>
                   <td>{money(r[3])}</td>
                   <td>
                     <span
@@ -373,7 +398,7 @@ export default function Workspace({ data, online }) {
       </section>
     );
   }
-  let r = sales[index] || sales[0],
+  let r = simulate ? [...current.row.slice(0, 5), null] : current.row,
     b = brief(r),
     c = clients[index] || clients[0];
   const msg =
@@ -416,8 +441,17 @@ export default function Workspace({ data, online }) {
           (filter === "Open" ? active.includes(row) : state[row[0]]) ? (
             <button
               key={k}
-              className={"case " + (index === k ? "picked" : "")}
+              className={
+                "case " +
+                ((isSales ? current.id === calls[k].id : index === k)
+                  ? "picked"
+                  : "")
+              }
               onClick={() => {
+                if (isSales) {
+                  selectCall(calls[k].id);
+                  simulateGap(false);
+                }
                 I(k);
                 E("");
               }}
@@ -427,7 +461,11 @@ export default function Workspace({ data, online }) {
                 <b>{row[0]}</b>
                 <small>
                   {isSales
-                    ? row[2] + " · " + ready(row)
+                    ? displayDate(calls[k]) +
+                      " · " +
+                      row[2] +
+                      " · " +
+                      ready(row)
                     : state[row[0]] || signal(row)}
                 </small>
               </span>
@@ -452,10 +490,12 @@ export default function Workspace({ data, online }) {
       E("");
     }
   }
-  const salesText = b.points
-    .map(([k, v]) => k + " — " + v)
-    .concat(b.questions)
-    .join("\n");
+  b.questions[0] = current.ask;
+  const salesText = [
+    current.title,
+    current.day,
+    ...b.points.map(([k, v]) => k + " — " + v).concat(b.questions),
+  ].join("\n");
   function add(e) {
     e.preventDefault();
     const [name, ...vals] = Array.from(new FormData(e.target).values());
@@ -547,8 +587,8 @@ export default function Workspace({ data, online }) {
               <p>
                 {
                   [
-                    "Monday, December 14, 2026 · Weekly operations snapshot",
-                    "Check the evidence before each conversation.",
+                    "Revenue through Dec 14 · Discovery schedule in Manila time",
+                    "Calendar times in Manila · Synthetic CRM and email records",
                     "Review booking gaps and prepare coach follow-ups.",
                     "Rank proposals by net weekly time saved.",
                     "One page per workflow, from input to recovery.",
@@ -615,7 +655,7 @@ export default function Workspace({ data, online }) {
                   i={1}
                   name="Sales pipeline"
                   value={money(pipeline)}
-                  note="4 calls today"
+                  note={included.length + " scheduled calls"}
                   points={sales.map((x) => x[3])}
                 />
                 <Metric
@@ -644,15 +684,25 @@ export default function Workspace({ data, online }) {
             <div className="split">
               {chooser(sales, true)}
               <section className="panel detail">
-                <small>Discovery brief · {r[2]} CT</small>
-                <h2>{r[0]}</h2>
+                <small>{label}</small>
+                <div className="line" style={{ margin: "12px 0" }}>
+                  <span className="badge2 blue">
+                    {displayDate(current)} · {r[2]} PHT
+                  </span>
+                  <span className="badge2 cyan">{status(current, now)}</span>
+                  {current.moved && <b>Rescheduled</b>}
+                </div>
+                <h3>{current.title}</h3>
+
                 <p>
                   {r[1]} · {money(r[3])} opportunity
                 </p>
                 <div className="notice">
-                  {b.valid
-                    ? "All three sources verified against this account."
-                    : "Email goal missing. Confirm it manually before approving."}
+                  {current.cancelled
+                    ? "Canceled or removed from the sync window. Check Calendar."
+                    : b.valid
+                      ? "All three sources verified against this account."
+                      : "Email goal missing. Confirm it manually before approving."}
                 </div>
                 {b.points.map(([k, v]) => (
                   <p key={k}>
@@ -677,22 +727,28 @@ export default function Workspace({ data, online }) {
                 <div className="line">
                   <button
                     className="btn main"
-                    disabled={!!state[r[0]]}
+                    disabled={
+                      current.cancelled || simulate || !!state[key(current)]
+                    }
                     onClick={() =>
                       save(
-                        { [r[0]]: b.valid ? "Ready" : "Manual check" },
+                        { [key(current)]: b.valid ? "Ready" : "Manual check" },
                         r[0] +
                           " · " +
                           (b.valid ? "Brief ready" : "Manual check"),
                       )
                     }
                   >
-                    {state[r[0]] ||
-                      (b.valid ? "Mark ready" : "Flag for manual review")}
+                    {current.cancelled
+                      ? "Canceled"
+                      : simulate
+                        ? "Review required"
+                        : state[key(current)] ||
+                          (b.valid ? "Mark ready" : "Flag for manual review")}
                   </button>
                   <button
                     className="btn"
-                    disabled={!b.valid}
+                    disabled={!b.valid || current.cancelled}
                     onClick={async () => {
                       try {
                         await navigator.clipboard.writeText(salesText);
@@ -705,7 +761,29 @@ export default function Workspace({ data, online }) {
                     <IconCopy />
                     Copy brief
                   </button>
+                  <a
+                    className="btn"
+                    rel="noreferrer"
+                    target="_blank"
+                    href={
+                      "https://calendar.google.com/calendar/r/search?q=" +
+                      encodeURIComponent(current.id)
+                    }
+                  >
+                    Find in Calendar ↗
+                  </a>
                 </div>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={simulate}
+                    onChange={(e) => simulateGap(e.target.checked)}
+                  />{" "}
+                  Test a missing email goal
+                </label>
+                <small>
+                  Calendar search requires access to the private demo calendar.
+                </small>
               </section>
             </div>
           )}
