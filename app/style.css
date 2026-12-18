@@ -747,3 +747,53 @@ progress {
     max-width: none;
   }
 }
+.consoleWrap {
+  max-width: 680px;
+  margin: auto;
+  padding: 24px 18px;
+}
+.consoleWrap .panel {
+  margin: 14px 0;
+  padding: 18px;
+}
+.consoleWrap h2 {
+  margin: 7px 0;
+  font-size: 18px;
+}
+.consoleWrap p,
+.runs {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.consoleWrap input {
+  padding: 7px;
+  border-radius: 6px;
+  width: 78px;
+  border: 1px solid var(--line);
+}
+.runs article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.runs article strong,
+.consoleWrap .panel > small {
+  color: var(--teal);
+  font-weight: 700;
+}
+.runStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.runStrip span:last-child {
+  margin-left: auto;
+  color: var(--teal);
+}

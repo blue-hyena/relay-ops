@@ -33,6 +33,8 @@ import { useSchedule } from "./feed";
 import { liveCalls, displayDate, status } from "./calendar.mjs";
 import { round, money, signal, band, hours, brief } from "./logic.mjs";
 import { titles } from "./guides.mjs";
+import { run, project } from "./engine.mjs";
+import Controls, { Runs } from "./controls";
 import Guide from "./guide";
 let icons = [
   IconLayoutDashboard,
@@ -197,7 +199,8 @@ function Metric({ i, name, value, note, points }) {
     </div>
   );
 }
-export default function Workspace({ data, online }) {
+export default function Workspace({ data: base, online }) {
+  const [consoleMode, setMode] = useState(false);
   let [page, P] = useState(0),
     [state, S] = useState({}),
     [index, I] = useState(0),
@@ -207,11 +210,59 @@ export default function Workspace({ data, online }) {
     [toast, N] = useState(""),
     [draft, E] = useState(""),
     [filter, F] = useState("All");
+  const storageKey = "relay-v1";
+  function read() {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  }
   useEffect(() => {
-    try {
-      S(JSON.parse(localStorage.getItem("relay-v1")) || {});
-    } catch {}
+    setMode(new URLSearchParams(location.search).get("demo") === "controls");
+    function receive(e) {
+      if (e && e.key !== storageKey) return;
+      try {
+        S(read());
+        if (e && e.newValue === null) go(0);
+        else if (
+          e &&
+          JSON.parse(e.newValue)?.runs?.[0]?.source === "Client success"
+        ) {
+          E("");
+          F("All");
+        }
+      } catch {
+        N("Browser storage unavailable");
+      }
+    }
+    receive();
+    window.addEventListener("storage", receive);
+    return () => window.removeEventListener("storage", receive);
   }, []);
+  function send(event) {
+    function commit() {
+      try {
+        const old = read();
+        if (event.kind === "reset") {
+          localStorage.removeItem(storageKey);
+          S({});
+          go(0);
+          N("Demo restored");
+          return;
+        }
+        const next = run(old, event);
+        if (next === old) {
+          if (event.kind === "manual") N("Record changed. Review again.");
+          return;
+        }
+        localStorage.setItem(storageKey, JSON.stringify(next));
+        S(next);
+        if (event.kind === "manual") N(event.message);
+      } catch {
+        N("Could not save. Check browser storage.");
+      }
+    }
+    if (navigator.locks) return navigator.locks.request(storageKey, commit);
+    commit();
+  }
+  const data = project(base, state);
   useEffect(() => {
     if (!toast) return;
     let id = setTimeout(() => N(""), 2800);
@@ -228,14 +279,7 @@ export default function Workspace({ data, online }) {
     return () => window.removeEventListener("keydown", esc);
   }, []);
   function save(p, msg) {
-    const s = { ...state, ...p, log: [msg, ...(state.log || [])].slice(0, 60) };
-    S(s);
-    try {
-      localStorage.setItem("relay-v1", JSON.stringify(s));
-      N(msg);
-    } catch {
-      N("Changes only available until refresh");
-    }
+    send({ kind: "manual", patch: p, message: msg, expected: state.booking });
   }
   function go(p, i = 0) {
     if (p === 1) selectCall(calls[i].id);
@@ -250,7 +294,21 @@ export default function Workspace({ data, online }) {
     window.scrollTo(0, 0);
   }
   const { revenue, clients } = data;
-  const { changes, label, now } = useSchedule();
+  const { changes, label, now, version } = useSchedule();
+  useEffect(() => {
+    if (!version) return;
+    const failed = version === "offline";
+    send({
+      kind: "calendar",
+      version,
+      failed,
+      message: failed
+        ? "Schedule unavailable · Check Calendar"
+        : Object.values(changes).filter((x) => x !== null).length +
+          " scheduled · " +
+          label,
+    });
+  }, [version]);
   const calls = liveCalls(data.sales, changes);
   const [focus, selectCall] = useState(""),
     [simulate, simulateGap] = useState(false);
@@ -512,6 +570,28 @@ export default function Workspace({ data, online }) {
     );
     D("");
   }
+  if (consoleMode)
+    return (
+      <>
+        <Controls
+          state={state}
+          send={send}
+          reset={() => {
+            if (
+              window.confirm(
+                "Clear this browser’s demo events, history, drafts and pilots?",
+              )
+            )
+              send({ kind: "reset" });
+          }}
+        />
+        {toast && (
+          <div role="status" className="toastbox">
+            {toast}
+          </div>
+        )}
+      </>
+    );
   return (
     <>
       <nav className={menu ? "expanded" : ""}>
@@ -543,9 +623,9 @@ export default function Workspace({ data, online }) {
           );
         })}
         <div className="bottom">
-          <button onClick={() => D("History")}>
+          <button onClick={() => D("Execution history")}>
             <IconHistory />
-            Review history
+            Execution history
           </button>
           <button onClick={() => D("Reset demo")}>
             <IconRefresh />
@@ -598,6 +678,17 @@ export default function Workspace({ data, online }) {
             </div>
             <div className="line">
               {page < 4 && (
+                <a
+                  href="/?demo=controls"
+                  target="_blank"
+                  rel="noopener"
+                  className="btn"
+                >
+                  <IconBolt />
+                  Live demo ↗
+                </a>
+              )}
+              {page < 4 && (
                 <button
                   className="btn"
                   onClick={() => {
@@ -636,6 +727,17 @@ export default function Workspace({ data, online }) {
               )}
             </div>
           </div>
+          {page < 4 && state.runs?.length > 0 && (
+            <button
+              className="panel runStrip"
+              onClick={() => D("Execution history")}
+            >
+              <span className="badge2 cyan">{state.runs[0].result}</span>
+              <b>{state.runs[0].action}</b>
+              {state.runs[0].detail}
+              <span>History ↗</span>
+            </button>
+          )}
           {page === 0 && (
             <>
               <div className="metrics">
@@ -945,20 +1047,18 @@ export default function Workspace({ data, online }) {
                 <IconX />
               </button>
             </div>
-            {dialog === "History" ? (
-              (state.log || ["No actions recorded yet."]).map((v, i) => (
-                <p key={i}>{v}</p>
-              ))
+            {dialog === "Execution history" ? (
+              <Runs state={state} />
             ) : dialog === "Reset demo" ? (
               <>
-                <p>Clear local reviews, added ideas and pilot selections?</p>
+                <p>
+                  Clear local demo events, history, drafts, ideas and pilot
+                  selections?
+                </p>
                 <button
                   className="btn main"
                   onClick={() => {
-                    S({});
-                    localStorage.removeItem("relay-v1");
-                    go(0);
-                    N("Demo restored");
+                    send({ kind: "reset" });
                   }}
                 >
                   Restore sample data

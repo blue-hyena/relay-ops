@@ -27,6 +27,7 @@ export function useSchedule() {
         if (active)
           set({
             changes: data.slots,
+            version: data.refreshed,
             label:
               "Google Calendar · Last sync " +
               new Date(data.refreshed).toLocaleString("en-US", {
@@ -42,6 +43,7 @@ export function useSchedule() {
         if (active)
           set((old) => ({
             ...old,
+            version: "offline",
             label: "Saved schedule · Calendar sync unavailable",
           }));
       } finally {
