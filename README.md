@@ -4,6 +4,14 @@
 
 Relay helps a coaching operations lead review revenue, prepare for sales calls, catch missed coaching appointments and decide where automation pays off. All business records are fictional.
 
+## System overview
+
+[![Relay system map with source events, automated checks, team decisions and synthetic baseline metrics](public/relay-overview.png)](https://relay-ops-blue-hyena.vercel.app/relay-overview.png)
+
+**What changes the decision?** At 200 calls per week, cutting preparation from 3 to 1.5 minutes frees 5 hours. After 30 minutes of upkeep, the pilot could recover **4.5 hours per week**. If review takes all 3 minutes, the same pilot costs half an hour each week. Relay removes it from the shortlist.
+
+The 200-call scenario models workload separately from the ten calendar examples. Pipeline is scheduled opportunity value, separate from weekly revenue. The 11.5-hour estimate combines four proposals before implementation. A pilot would need to measure actual time saved.
+
 ## A two-minute walkthrough
 
 Open the dashboard and click **Live demo ↗**. Place the windows side by side in the same browser profile. Start with **Reset demo** for a clean run. This clears local edits and history.
